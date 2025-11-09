@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 use App\Models\Buku;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\BukuBaruMail;
 
 class BukuController extends Controller
 {
@@ -38,14 +40,20 @@ class BukuController extends Controller
             'penulis' => 'required|string|max:255',
             'tanggal_terbit' => 'required|date',
             'harga' => 'required|numeric|min:0',
+            'email' => 'nullable|email', // Email opsional untuk notifikasi
         ]);
 
-        Buku::create([
+        $buku = Buku::create([
             'judul_buku' => $request->judul_buku,
             'penulis' => $request->penulis,
             'tanggal_terbit' => $request->tanggal_terbit,
             'harga' => $request->harga,
         ]);
+
+        // Kirim email notifikasi jika email diisi
+        if ($request->email) {
+            Mail::to($request->email)->send(new BukuBaruMail($buku));
+        }
 
         return redirect('/buku')->with('success', 'Buku berhasil ditambahkan!');
     }

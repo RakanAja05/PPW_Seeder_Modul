@@ -26,6 +26,11 @@
             <label for="harga" class="form-label">Harga</label>
             <input type="number" class="form-control" id="harga" name="harga" required>
         </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email Notifikasi (Opsional)</label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="contoh@email.com">
+            <small class="form-text text-muted">Isi email jika ingin menerima notifikasi buku baru</small>
+        </div>
         <button type="submit" id="btnSubmit" class="btn btn-primary">Simpan</button>
         <a href="{{ url('/buku') }}" class="btn btn-secondary">Batal</a>
     </form>
